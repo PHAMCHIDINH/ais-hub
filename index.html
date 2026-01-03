@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI Service Hub - Marketplace cung cấp các dịch vụ AI chất lượng cao như ChatGPT Plus, Claude Pro, Midjourney với giá tốt nhất">
+    <meta name="keywords" content="AI services, ChatGPT Plus, Claude Pro, Midjourney, AI marketplace, dịch vụ AI">
+    <title>AI Service Hub - Marketplace Dịch Vụ AI Hàng Đầu</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/order-details.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- ============================================
+         MARKETPLACE PAGE
+         ============================================ -->
+    <section id="marketplace" class="section active">
+        <div class="marketplace-wrapper">
+
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="container">
+                    <h1 class="hero-title">
+                        Sở hữu ngay <span class="gradient-text">ChatGPT Plus, Claude Pro</span><br>
+                        trong 30 giây
+                    </h1>
+                    <p class="hero-subtitle">
+                        Truy cập ngay các công cụ AI hàng đầu với giá tốt nhất thị trường
+                    </p>
+
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" class="search-input"
+                            placeholder="🔍 Tìm kiếm dịch vụ AI...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="marketplace-content">
+                <div class="container">
+                    <div class="marketplace-grid">
+
+                        <!-- Sidebar Filters -->
+                        <aside class="filters-sidebar">
+                            <div class="card">
+                                <h3 class="filter-title">Lọc dịch vụ</h3>
+
+                                <div class="filter-group">
+                                    <h4 class="filter-label">Loại hình</h4>
+                                    <label class="filter-option">
+                                        <input type="checkbox" name="serviceType" value="shared" checked>
+                                        <span>Tài khoản dùng chung</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" name="serviceType" value="personal" checked>
+                                        <span>Tài khoản cá nhân</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" name="serviceType" value="api" checked>
+                                        <span>API Key</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" name="serviceType" value="bot" checked>
+                                        <span>Bot tùy chỉnh</span>
+                                    </label>
+                                </div>
+
+                                <div class="filter-group">
+                                    <h4 class="filter-label">Giá tiền</h4>
+                                    <label class="filter-option">
+                                        <input type="radio" name="priceRange" value="all" checked>
+                                        <span>Tất cả</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="priceRange" value="low">
+                                        <span>Dưới 100K</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="priceRange" value="medium">
+                                        <span>100K - 200K</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="radio" name="priceRange" value="high">
+                                        <span>Trên 200K</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Service Grid -->
+                        <div class="services-grid" id="servicesGrid">
+                            <!-- Services will be dynamically inserted here -->
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </section>
+
+    <!-- ============================================
+         CHECKOUT PAGE
+         ============================================ -->
+    <section id="checkout" class="section">
+        <div class="container">
+            <div class="checkout-wrapper">
+
+                <!-- Back Button -->
+                <button class="btn btn-ghost back-btn" onclick="navigateTo('marketplace')">
+                    ← Quay lại
+                </button>
+
+                <h1 class="page-title text-center">Thanh toán</h1>
+
+                <div class="checkout-grid">
+
+                    <!-- Order Summary -->
+                    <div class="order-summary card">
+                        <h3>Thông tin đơn hàng</h3>
+
+                        <div class="order-item" id="orderSummary">
+                            <!-- Will be populated by JS -->
+                        </div>
+
+                        <div class="order-total">
+                            <span>Tổng tiền:</span>
+                            <span class="total-price" id="totalPrice">0đ</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Info & Payment -->
+                    <div class="payment-section">
+
+                        <!-- Customer Information -->
+                        <div class="card">
+                            <h3>Thông tin nhận hàng</h3>
+
+                            <form id="customerForm">
+                                <div class="input-group">
+                                    <label class="input-label" for="customerEmail">Email *</label>
+                                    <input type="email" id="customerEmail" class="input-field"
+                                        placeholder="yourname@example.com" required>
+                                </div>
+
+                                <div class="input-group">
+                                    <label class="input-label" for="customerPhone">Số điện thoại *</label>
+                                    <input type="tel" id="customerPhone" class="input-field" placeholder="0123456789"
+                                        required>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="card">
+                            <h3>Phương thức thanh toán</h3>
+
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="bank" checked>
+                                    <div class="payment-card">
+                                        <div class="payment-icon">🏦</div>
+                                        <div>
+                                            <div class="payment-name">Chuyển khoản ngân hàng</div>
+                                            <div class="payment-desc">Quét mã QR hoặc chuyển khoản thủ công</div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="momo">
+                                    <div class="payment-card">
+                                        <div class="payment-icon">📱</div>
+                                        <div>
+                                            <div class="payment-name">Ví MoMo</div>
+                                            <div class="payment-desc">Thanh toán nhanh qua ví điện tử</div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="zalopay">
+                                    <div class="payment-card">
+                                        <div class="payment-icon">💳</div>
+                                        <div>
+                                            <div class="payment-name">ZaloPay</div>
+                                            <div class="payment-desc">Thanh toán qua ZaloPay</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- QR Code Area (shown for bank transfer) -->
+                            <div id="qrCodeArea" class="qr-code-area">
+                                <div class="qr-placeholder">
+                                    <div class="qr-box"></div>
+                                    <p>Mã QR VietQR</p>
+                                    <small>Số tiền và nội dung đã được điền sẵn</small>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Button -->
+                            <button class="btn btn-primary btn-block" id="confirmPaymentBtn">
+                                Tôi đã thanh toán
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ORDER DETAILS PAGE
+         ============================================ -->
+    <section id="order-details" class="section">
+        <div class="container">
+            <div class="order-details-wrapper">
+
+                <!-- Status Timeline -->
+                <div class="status-timeline">
+                    <div class="timeline-step completed">
+                        <div class="timeline-icon">🛒</div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Mua</div>
+                            <div class="timeline-time" id="timelinePurchase"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-connector completed"></div>
+
+                    <div class="timeline-step completed">
+                        <div class="timeline-icon">⏳</div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Chờ xử lý</div>
+                            <div class="timeline-time" id="timelinePending"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-connector active"></div>
+
+                    <div class="timeline-step active">
+                        <div class="timeline-icon">⚙️</div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Đang xử lý</div>
+                            <div class="timeline-time" id="timelineProcessing"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-connector"></div>
+
+                    <div class="timeline-step">
+                        <div class="timeline-icon">✅</div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Hoàn thành</div>
+                            <div class="timeline-time"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-details-grid">
+
+                    <!-- Left Sidebar - Order Summary -->
+                    <aside class="order-sidebar card">
+                        <h3>Chi tiết đơn hàng</h3>
+
+                        <div class="order-info-item">
+                            <span class="info-label">Thời gian</span>
+                            <span class="info-value" id="orderTime"></span>
+                        </div>
+
+                        <div class="order-info-item">
+                            <span class="info-label">Số lượng</span>
+                            <span class="info-value" id="orderQuantity">1</span>
+                        </div>
+
+                        <div class="order-info-item">
+                            <span class="info-label">Tạm tính</span>
+                            <span class="info-value" id="orderSubtotal"></span>
+                        </div>
+
+                        <div class="order-info-item">
+                            <span class="info-label">Giảm giá</span>
+                            <span class="info-value text-red">-0đ</span>
+                        </div>
+
+                        <div class="order-info-total">
+                            <span class="info-label">Tổng tiền</span>
+                            <span class="info-value-total" id="orderTotal"></span>
+                        </div>
+
+                        <!-- Seller Info -->
+                        <div class="seller-info">
+                            <div class="seller-title">
+                                <span class="seller-icon">⚠️</span>
+                                Liên hệ với người bán
+                            </div>
+                            <p class="seller-note">Tin nhắn của bạn đã được gửi tới Shop. Vui lòng giữ ở màn để được hỗ
+                                trợ khách hàng nhanh nhất (khung giờ: 09:00-21:00)</p>
+                        </div>
+
+                        <div class="seller-notice">
+                            <strong>Nếu bạn gặp các vấn đề liên quan đến sản phẩm vui lòng liên hệ:</strong>
+                        </div>
+                    </aside>
+
+                    <!-- Main Content - Account Details -->
+                    <div class="order-main-content">
+
+                        <!-- Account Code Section -->
+                        <div class="card account-code-section">
+                            <div class="section-header">
+                                <h3>Code hoặc tài khoản</h3>
+                                <a href="#" class="help-link">Hướng dẫn sử dụng ⓘ</a>
+                            </div>
+
+                            <p class="account-note">
+                                Bạn truy cập link
+                                <a href="#" id="accountLink" class="service-link" target="_blank"></a>
+                                để lấy tài khoản sử dụng, đăng ký đã 1 thiết bị, không xóa đơn chát và ẩn sẵn lợi ích
+                                của người khác.
+                            </p>
+
+                            <div class="account-code-display" id="accountCodeDisplay">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Provide Account Info Section -->
+                        <div class="card provide-info-section">
+                            <h3>Cung cấp thông tin tài khoản</h3>
+                            <p class="info-description">
+                                Muakey.com luôn lắk sao một str tài khoản của các, <strong>không để bị thắng tin của
+                                    người khác</strong> để đảng với tài khoản của bạn vào mục địch khác.
+                            </p>
+
+                            <div class="customer-email-display">
+                                <label>Email *</label>
+                                <div class="email-value" id="customerEmailDisplay"></div>
+                            </div>
+
+                            <button class="btn btn-primary btn-update-info">
+                                Cập nhật thông tin
+                            </button>
+                        </div>
+
+                        <!-- Product Review Section -->
+                        <div class="card review-section">
+                            <h3>Đánh giá sản phẩm</h3>
+                            <p class="review-note">Trải nghiệm của bạn với Muakey:</p>
+
+                            <button class="btn btn-secondary btn-chat">
+                                💬 Chat ngay
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SUCCESS / DELIVERY PAGE
+         ============================================ -->
+
+    <section id="success" class="section">
+        <div class="container">
+            <div class="success-wrapper">
+
+                <!-- Success Animation -->
+                <div class="success-icon">
+                    <div class="checkmark">✓</div>
+                </div>
+
+                <h1 class="success-title text-center">
+                    🎉 Thanh toán thành công!
+                </h1>
+                <p class="success-subtitle text-center">
+                    Tài khoản của bạn đã sẵn sàng sử dụng
+                </p>
+
+                <!-- Account Information Card -->
+                <div class="card account-card">
+                    <h3>Thông tin tài khoản</h3>
+
+                    <div class="account-info" id="accountInfo">
+                        <!-- Will be populated by JS -->
+                    </div>
+
+                    <div class="warranty-info">
+                        <span class="badge badge-success">Bảo hành 1 đổi 1</span>
+                        <span class="warranty-code">Mã bảo hành: <strong id="orderId">ORD-XXXXX</strong></span>
+                    </div>
+                </div>
+
+                <!-- Usage Instructions -->
+                <div class="card instructions-card">
+                    <h3>Hướng dẫn sử dụng</h3>
+
+                    <div class="instructions-list" id="instructionsList">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Support Section -->
+                <div class="support-section text-center">
+                    <p>Gặp vấn đề? Liên hệ hỗ trợ ngay</p>
+                    <div class="support-buttons">
+                        <a href="https://t.me/support" class="btn btn-secondary" target="_blank">
+                            📱 Telegram Support
+                        </a>
+                        <a href="https://zalo.me/support" class="btn btn-secondary" target="_blank">
+                            💬 Zalo Support
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Back to Marketplace -->
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="navigateTo('marketplace')">
+                        ← Quay lại Marketplace
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="js/email-service.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/marketplace.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/order-details.js"></script>
+    <script src="js/delivery.js"></script>
+
+</body>
+
+</html>
